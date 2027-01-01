@@ -1,0 +1,24 @@
+# ---- Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ---- personal / auto-made (recreated on first run)
+**/memory.json
+**/chat_memory.json
+**/rocky_voice/
+**/songs/
+*.wav.tmp
+
+# ---- big downloads (see README for links)
+*.task
+**/AI/
+
+# ---- copyrighted assets (not ours to share)
+**/statue.glb
+**/alien_sfx/
+
+# ---- Godot cache
+**/.godot/
+*.import
