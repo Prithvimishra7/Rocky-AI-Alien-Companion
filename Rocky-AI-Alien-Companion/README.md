@@ -8,15 +8,17 @@ A real-time interactive alien companion that lives on my desk.
 - I can **talk to him by voice**: **Whisper** hears me, a **local LLM (Llama 3.1 8B via Ollama)** thinks, and he answers in a musical **chord voice**.
 - Everything runs **offline on the laptop**: no cloud and no API keys.
 
+📁 **All project files are in the [`Rocky-AI-Alien-Companion/`](Rocky-AI-Alien-Companion) folder.**
+
 *Inspired by Rocky from Project Hail Mary (fan project, not affiliated with the book or film).*
 
-![demo](docs/demo.gif)
+![demo](Rocky-AI-Alien-Companion/docs/demo.gif)
 
 | Mirror mode | Challenge mode |
 |---|---|
-| ![mirror](docs/screenshot_mirror.png) | ![challenge](docs/screenshot_challenge.png) |
+| ![mirror](Rocky-AI-Alien-Companion/docs/screenshot_mirror.png) | ![challenge](Rocky-AI-Alien-Companion/docs/screenshot_challenge.png) |
 
-![ESP32 console](docs/wiring.png)
+![ESP32 console](Rocky-AI-Alien-Companion/docs/wiring.png)
 
 ---
 
@@ -120,23 +122,24 @@ Webcam ──► brain.py ── MediaPipe pose (33 points) + gesture recogniser
 ## 3. The files
 
 ```
-Rocky-AI-Alien-Companion/
+(repo)
 ├── README.md
 ├── .gitignore
 ├── LICENSE
-├── python/
-│   ├── brain.py           ← main program: tracking, 5 modes, voice, music, sends to Godot + ESP32
-│   ├── alien_chat.py      ← AI chat + memory (Ollama). Can also run alone in the terminal
-│   ├── voice_test.py      ← speech-to-text (faster-whisper). Can also run alone to test the mic
-│   └── requirements.txt
-├── godot/
-│   ├── project.godot
-│   ├── MAIN.tscn          ← scene: model, light, camera, floor
-│   ├── rig_controller.gd  ← receives the UDP packets and animates Rocky
-│   └── icon.svg
-├── esp32/
-│   └── display_bridge/display_bridge.ino
-└── docs/                  ← demo GIF, screenshots, wiring
+└── Rocky-AI-Alien-Companion/
+    ├── python/
+    │   ├── brain.py           ← main program: tracking, 5 modes, voice, music, sends to Godot + ESP32
+    │   ├── alien_chat.py      ← AI chat + memory (Ollama). Can also run alone in the terminal
+    │   ├── voice_test.py      ← speech-to-text (faster-whisper). Can also run alone to test the mic
+    │   └── requirements.txt
+    ├── godot/
+    │   ├── project.godot
+    │   ├── MAIN.tscn          ← scene: model, light, camera, floor
+    │   ├── rig_controller.gd  ← receives the UDP packets and animates Rocky
+    │   └── icon.svg
+    ├── esp32/
+    │   └── display_bridge/display_bridge.ino
+    └── docs/                  ← demo GIF, screenshots, wiring
 ```
 
 **Not in the repo (you add them):** the MediaPipe `.task` models, the 3D model `statue.glb`, songs, and sound effects. Files made on the first run: `rocky_voice/`, `memory.json`, `chat_memory.json`, `AI/whisper_models/`.
@@ -154,7 +157,7 @@ The ESP32 part is **optional**. Everything else works without it.
 | 16×2 LCD with I2C backpack | SDA → **G21** · SCL → **G22** · VCC → 5V · GND → GND (shares the I2C bus) |
 | 3 push buttons | **G25** (left) / **G26** (middle) / **G27** (right) → button → GND. Internal pull-ups, no resistors needed |
 
-The wiring diagram is in [`docs/wiring.png`](docs/wiring.png). The OLED and LCD addresses are found automatically.
+The wiring diagram is in [`docs/wiring.png`](Rocky-AI-Alien-Companion/docs/wiring.png). The OLED and LCD addresses are found automatically.
 
 ---
 
@@ -169,7 +172,7 @@ Install **Python 3.10, 3.11 or 3.12** from [python.org](https://www.python.org/d
 ### Step 2: Python packages
 
 ```
-cd python
+cd Rocky-AI-Alien-Companion/python
 pip install -r requirements.txt
 ```
 
@@ -226,7 +229,7 @@ Put `.wav` files in `python/alien_sfx/`. They play during "glitch" moments.
 ## 6. How to run it
 
 1. **Open the Godot project and press Play (F5).** It shows *"Waiting for brain.py …"*.
-2. **Start brain.py** in a terminal inside `python/`:
+2. **Start brain.py** in a terminal inside `Rocky-AI-Alien-Companion/python/`:
 
 ```
 python brain.py                          # webcam + Godot (no ESP32)
