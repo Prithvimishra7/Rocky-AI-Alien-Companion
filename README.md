@@ -12,6 +12,12 @@ A real-time interactive alien companion that lives on my desk.
 
 ![demo](docs/demo.gif)
 
+| Mirror mode | Challenge mode |
+|---|---|
+| ![mirror](docs/screenshot_mirror.png) | ![challenge](docs/screenshot_challenge.png) |
+
+![ESP32 console](docs/wiring.png)
+
 ---
 
 ## Contents
