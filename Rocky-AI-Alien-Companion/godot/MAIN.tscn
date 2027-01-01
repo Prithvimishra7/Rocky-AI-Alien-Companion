@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cqow47bch5ocs"]
+
+[ext_resource type="PackedScene" uid="uid://bwjfvuepoqe1e" path="res://statue.glb" id="1_0llpg"]
+[ext_resource type="Script" uid="uid://pfr0lemjdk5t" path="res://rig_controller.gd" id="2_a1u8q"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_35ua8"]
+
+[sub_resource type="Sky" id="Sky_lxolf"]
+sky_material = SubResource("ProceduralSkyMaterial_35ua8")
+
+[sub_resource type="Environment" id="Environment_yrsve"]
+background_mode = 2
+sky = SubResource("Sky_lxolf")
+glow_enabled = true
+glow_intensity = 1.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fm7wu"]
+size = Vector2(6, 6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gxr0h"]
+roughness = 0.9
+
+[node name="Node3D" type="Node3D" unique_id=2087863221]
+script = ExtResource("2_a1u8q")
+
+[node name="statue" parent="." unique_id=1888908569 instance=ExtResource("1_0llpg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24982452, 0, 0.12198925)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=164739703]
+transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2056061624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.443, 1.259, 3.246)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=155295956]
+environment = SubResource("Environment_yrsve")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=762376820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18674219, 0.0004389286, -0.050359726)
+mesh = SubResource("PlaneMesh_fm7wu")
+surface_material_override/0 = SubResource("StandardMaterial3D_gxr0h")
+
+[editable path="statue"]
