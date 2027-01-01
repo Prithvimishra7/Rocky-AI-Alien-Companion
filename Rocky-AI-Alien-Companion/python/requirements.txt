@@ -1,7 +1,0 @@
-mediapipe
-opencv-python
-numpy
-sounddevice
-pyserial
-faster-whisper
-librosa
